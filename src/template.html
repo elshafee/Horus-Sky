@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>سماء حورس | Horus Sky</title>
+<link rel="icon" type="image/png" href="{{brand/eye.png}}">
+<style>
+{{brand/fonts.css}}
+:root{color-scheme:light;--night:#001d38;--blue:#00294c;--star:#4b93d8;--gold:#e8a807;--pale:#c5d8ea;--ink:#0c1f33;--soft:#51647a;--line:#d8e1ea;--wash:#f1f5f9;--goldink:#6b4c00;--goldtint:#fdf1d0;--hit:#ffe08a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Poppins,Tajawal,"Segoe UI",Tahoma,Arial,sans-serif}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:28px}
+.sky{background:linear-gradient(#001d38 0 40%,#00294c 75%,#0a4169);color:#fff}
+.top{background:#fff;border-bottom:4px solid var(--gold)}
+.nav{display:flex;align-items:center;gap:4px;padding-block:12px}.nav img{height:78px;display:block}.nav strong{margin-inline:18px auto;padding-inline-start:18px;border-inline-start:2px solid var(--gold);font-size:17px;line-height:1.45;color:var(--blue)}.nav strong span{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.nav a,.nav button{color:var(--blue);text-decoration:none;border:0;background:none;padding:8px 14px;border-radius:4px}.nav a:hover,.nav button:hover{background:var(--goldtint)}
+.nav button{border:1px solid #b9c5d3}#motion{padding:10px;display:grid}
+.stage{display:grid;grid-template-areas:"hero" "head" "story" "map"}.hero{grid-area:hero}.maphead{grid-area:head}#story{grid-area:story}.map{grid-area:map;min-width:0}
+.hero{padding-block:52px 10px;text-align:center}
+h1{font-size:clamp(38px,6.4vw,78px);line-height:1.2;font-weight:800;margin:0;text-wrap:balance}
+.hero>p{font-size:18px;color:var(--pale);margin:14px auto 30px;max-width:620px;text-wrap:balance}
+.search{position:relative;max-width:720px;margin:auto}
+.search svg{position:absolute;inset-inline-start:22px;top:21px;width:24px;height:24px;color:var(--blue)}
+#q{width:100%;height:66px;border:0;border-radius:4px;padding-inline:60px 24px;font-size:20px;background:#fff;color:var(--ink)}
+.found{min-height:52px;padding-top:12px;max-width:720px;margin-inline:auto}.found p{margin:0;display:flex;align-items:center;gap:12px;color:var(--pale)}.found p button{margin-inline-start:auto;border:1px solid #ffffff4d;background:none;color:#fff;border-radius:4px;padding:4px 14px}.found p button:hover{background:#ffffff1f}
+.hit{display:flex;align-items:center;gap:4px 16px;width:100%;margin-bottom:4px;border:0;background:#fff;color:var(--ink);border-inline-start:6px solid var(--star);padding:9px 16px;text-align:start}.hit.h{border-color:var(--gold)}.hit:hover{background:var(--goldtint)}.hit b{flex:1;min-width:0;line-height:1.45}.hit span{color:var(--soft);white-space:nowrap}.found .hit:last-of-type{margin-bottom:10px}
+.maphead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding-top:14px;color:var(--pale);font-size:15px}
+.seg{display:flex;border:1px solid #ffffff4d;border-radius:4px;padding:3px;}.seg button{border:0;background:none;color:#fff;border-radius:4px;padding:4px 16px}.seg button[aria-pressed=true]{background:#fff;color:var(--night);font-weight:700}
+.act{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff4d;background:none;color:#fff;border-radius:4px;padding:7px 16px}.act:hover{background:#ffffff1f}.act[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--night);font-weight:700}#lucky{margin-inline-end:auto}#play{min-width:205px}
+#story{min-height:34px;padding-top:8px;font-size:19px;font-weight:700;text-align:center}
+.keys{display:flex;gap:18px}.key{display:flex;align-items:center;gap:8px}.key i{width:9px;height:9px;border-radius:50%;background:var(--star)}.key svg{fill:#c98f00;stroke:none;width:17px;height:17px}
+.map{position:relative;padding-bottom:26px}#story.cap{font-size:16px;font-weight:400;color:var(--pale)}canvas{display:block;width:100%}
+#tip{position:absolute;pointer-events:none;background:#fff;color:var(--ink);border-radius:4px;padding:7px 13px;font-size:14px;line-height:1.5;white-space:nowrap;box-shadow:0 8px 24px #0006;z-index:2}#tip b{display:block;font-size:15px}
+section{padding-block:68px 0}h2{font-size:clamp(26px,3.4vw,38px);line-height:1.3;font-weight:800;margin:0}
+.lead{color:var(--soft);margin:6px 0 26px;font-size:17px}
+.programs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);overflow:hidden}
+.prog{border:0;border-inline-start:1px solid var(--line);background:#fff;padding:26px 24px 22px;text-align:start;display:flex;flex-direction:column;gap:4px}.prog:first-child{border:0}
+.prog:hover{background:var(--wash)}.prog:focus-visible{outline-offset:-4px}
+.prog strong{font-size:17px;line-height:1.45;min-height:2.9em}.prog em{font-style:normal;color:var(--soft);font-size:15px}
+.years{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;margin-top:auto;padding-top:16px;width:100%}.yr{font-size:13px;color:var(--soft);text-align:center;line-height:1.5}.yr i{display:block;background:var(--blue);margin-inline:auto;width:min(28px,100%)}
+.hon{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:var(--goldtint);color:var(--goldink);border-inline-start:4px solid var(--gold);border-radius:4px;padding:2px 12px}.hon svg{width:14px;height:14px;fill:currentColor;stroke:none}
+mark{background:var(--hit);color:inherit;border-radius:3px}
+.charts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 48px}.chart h3{font-size:19px;margin:0 0 8px;padding-bottom:10px;border-bottom:2px solid var(--ink)}.chart p{margin:8px 0 0;color:var(--soft);font-size:14px}
+.row{display:block;width:100%;border:0;background:none;padding:7px 6px;border-radius:8px;text-align:start}.row:hover{background:var(--wash)}.row[aria-pressed=true]{background:#fdf1d0;font-weight:700}
+.track{display:flex;align-items:center;gap:9px}.track i{height:14px;background:var(--blue);min-width:2px}.dim .row[aria-pressed=false] i{opacity:.35}.track span{white-space:nowrap;font-weight:700}.track small{display:inline-block;color:var(--soft);font-size:13px;margin-inline-start:4px;font-weight:400}
+footer{margin-top:76px;background:var(--night);color:var(--pale);padding-block:26px}footer p{margin:0}
+dialog{border:0;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 24px);border-radius:4px;color:var(--ink);box-shadow:0 30px 90px #001d3899}dialog::backdrop{background:#001d38cc}
+.ph{background:linear-gradient(#001d38,#00294c);color:#fff;padding:18px 28px 20px}.x{display:flex;align-items:center;gap:8px;color:var(--pale)}.x span{margin-inline-end:auto}.x button{border:0;background:#ffffff1f;color:#fff;border-radius:50%;padding:9px;display:grid}.x button:hover:not(:disabled){background:#ffffff3d}.x button:disabled{opacity:.35;cursor:default}
+.ph h2{font-size:30px;line-height:1.45;margin:16px 0 0}.ph>p{margin:2px 0 14px;color:var(--pale)}.ph small{color:var(--pale);font-size:14px;display:block;margin-top:4px}
+.score{display:flex;align-items:center;gap:22px;padding:20px 28px;border-bottom:1px solid var(--line)}.score b{font-size:52px;line-height:1;font-weight:800;color:var(--blue)}.score span{display:block;color:var(--soft);font-size:14px}.score div:last-child{font-size:19px;font-weight:700}.score .hon{color:var(--goldink);font-size:18px;display:inline-flex}
+dl{margin:0;padding:12px 28px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}dl div{padding:9px 0}dl div:last-child{grid-column:1/-1}dt{color:var(--soft);font-size:14px}dd{margin:0;font-weight:700;overflow-wrap:anywhere}.acts{padding:4px 28px 26px}
+@media(max-width:900px){.programs{grid-template-columns:repeat(2,minmax(0,1fr))}.prog:nth-child(3){border-inline-start:0}.prog:nth-child(n+3){border-top:1px solid var(--line)}.charts{grid-template-columns:1fr}.nav a{display:none}}
+@media(max-width:640px){.wrap{padding-inline:18px}.hero{padding-block:26px 6px}#q{height:58px;font-size:17px;padding-inline:52px 16px}.search svg{top:17px;inset-inline-start:18px}section{padding-top:50px}
+ .prog{padding:18px 16px}.years{gap:4px}.yr{font-size:12px}.prog strong{font-size:15px;min-height:4.4em}
+dl{grid-template-columns:1fr}}
+@keyframes up{from{transform:scaleY(0)}}@keyframes out{from{transform:scaleX(0)}}@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.96)}}@keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.yr i{transform-origin:bottom}.track i{transform-origin:left}[dir=rtl] .track i{transform-origin:right}
+.wait .yr i,.wait .track i{transform:scale(0)}.grow .yr i{animation:up .9s cubic-bezier(.2,.8,.2,1) backwards}.grow .track i{animation:out .9s cubic-bezier(.2,.8,.2,1) backwards}
+.grow .prog:nth-child(2) i{animation-delay:.12s}.grow .prog:nth-child(3) i{animation-delay:.24s}.grow .prog:nth-child(4) i{animation-delay:.36s}
+dialog[open]{animation:rise .38s cubic-bezier(.2,.8,.2,1)}dialog[open]::backdrop{animation:fade .3s}.found.new>*{animation:pop .3s backwards}.found.new>:nth-child(2){animation-delay:.06s}.found.new>:nth-child(3){animation-delay:.12s}.found.new>:nth-child(4){animation-delay:.18s}
+.prog i,.track i{transition:opacity .25s}.calm *,.calm ::backdrop{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{margin:12mm}.sky,footer,.acts,.x button{display:none!important}section{padding:0}td{padding:5px 8px;font-size:11px}.name button,.c-gpa{font-size:12px}tr{break-inside:avoid}.scroll{overflow:visible}
+ body.one main{display:none}dialog::backdrop{display:none}.wrap{padding:0}body.one dialog{position:static;width:640px;max-height:none;box-shadow:none}.ph{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.lock{display:flex;gap:6px;height:88px;margin-bottom:14px}.lock span{width:88px;flex:none;background:var(--gold);color:var(--blue);display:grid;place-items:center}.lock span svg{width:46px;height:46px;stroke-width:1.5}.prog .lock b{flex:1;background:var(--blue);color:#fff;font-size:56px;line-height:94px;text-align:center;transition:letter-spacing .3s}.prog:hover .lock b{letter-spacing:.05em}.prog .lock svg{transition:transform .5s}.prog:hover .lock svg{transform:scale(1.14)}
+.prog[aria-pressed=true]{background:var(--goldtint);box-shadow:inset 0 -6px var(--gold)}
+.id{display:flex;gap:6px;margin-top:16px}.id img{width:104px;height:104px;flex:none;background:#fff}.id div{flex:1;min-width:0;background:#fff;color:var(--blue);padding:10px 18px;display:flex;flex-direction:column;justify-content:center}.id h2{margin:0;font-size:25px;line-height:1.4}.id p{margin:0;color:var(--soft)}.ph canvas{margin-top:16px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px}footer img{height:92px}
+.plogo{display:none}
+.stage[data-view=eye]{grid-template-areas:"map" "hero" "head" "story";padding-block:14px 30px}.stage[data-view=eye] .map{padding:0}.stage[data-view=eye] .hero{padding-top:2px}.stage[data-view=eye] h1{font-size:clamp(28px,4vw,50px)}.stage[data-view=eye] .hero>p{margin:6px auto 18px;font-size:17px}.stage[data-view=eye] .maphead{justify-content:center}.stage[data-view=eye] #lucky{margin:0}
+@media(max-width:640px){.nav img{height:54px}.nav strong{display:none}#motion{margin-inline-start:auto}.lock{height:56px;gap:4px}.lock span{width:46px}.lock span svg{width:28px;height:28px}.prog .lock b{font-size:34px;line-height:60px}.score{gap:16px}.score b{font-size:42px}.score .hon{white-space:normal;font-size:16px;line-height:1.4;padding-block:4px}.id img{width:76px;height:76px}.id h2{font-size:20px}.id div{padding:8px 12px}.ph,.score,dl,.acts{padding-inline:18px}.maphead{gap:8px 12px}.seg button{padding:4px 11px}}
+@media print{.top{display:none}.plogo{display:block;height:64px;margin-bottom:10px}.id div{border:1px solid var(--line)}}
+#splash{position:fixed;inset:0;z-index:9;background:#001d38;cursor:pointer;animation:gone 0s 9s forwards}#splash.on{background:none;animation:none}#splash canvas{width:100%;height:100%}
+#splash p{position:absolute;inset-inline:0;top:0;margin:0;text-align:center;color:#fff;font-size:clamp(20px,2.4vw,30px);font-weight:700;opacity:0}
+#skip{position:absolute;bottom:28px;inset-inline-end:28px;border:1px solid #ffffff59;background:#001d3899;color:#fff;border-radius:4px;padding:8px 20px}#skip:hover{background:#0a4169}
+@keyframes gone{to{visibility:hidden}}.nav .home{padding:0}.nav .home:hover{background:none}
+@media print{#splash{display:none}}
+</style>
+</head>
+<body>
+<svg hidden><defs>
+<symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-comet" viewBox="0 0 24 24"><circle cx="16.500" cy="16.500" r="3.500"/><path d="M12.500 12.500 3 3M16 10l-4.500-4.500M10 16l-4.500-4.500"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1c1.200 7 4 9.800 11 11-7 1.200-9.800 4-11 11-1.200-7-4-9.800-11-11 7-1.200 9.800-4 11-11z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.500"/></symbol>
+<symbol id="i-mech" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M5.300 5.300l2.500 2.500M16.200 16.200l2.500 2.500M18.700 5.300l-2.500 2.500M7.800 16.200l-2.500 2.500"/></symbol>
+<symbol id="i-arch" viewBox="0 0 24 24"><path d="M12 2v3M12 5 4 21M12 5l8 16M7 15c3 2 7 2 10 0"/><circle cx="12" cy="6.500" r="1.500"/></symbol>
+<symbol id="i-civil" viewBox="0 0 24 24"><path d="M2 17h20M6 5v15M18 5v15M2 12c2-1 3-3 4-7 2 8 10 8 12 0 1 4 2 6 4 7M10 11v6M14 11v6"/></symbol>
+<symbol id="i-elec" viewBox="0 0 24 24"><path d="M12 11v10M8 21h8M8.500 13.500a5 5 0 1 1 7 0M5.600 16.400a9 9 0 1 1 12.800 0"/><circle cx="12" cy="10" r="1"/></symbol>
+</defs></svg>
+<img class="plogo" src="{{brand/logo-blue.png}}" alt="">
+<div id="splash"><canvas aria-hidden="true"></canvas><p data-t="doc"></p><button id="skip" data-t="skip"></button></div>
+<main>
+<div class="top"><div class="wrap nav"><button class="home" id="again" style="border:0"><img src="{{brand/logo-blue.png}}" alt="Horus University – Egypt"></button><strong><b data-t="doc"></b><span data-t="who"></span></strong><a href="#programs" data-t="nprog"></a><a href="#stats" data-t="nstat"></a><button id="motion"><svg><use/></svg></button><button id="lang"></button></div></div>
+<div class="sky"><div class="wrap stage" id="stage" data-view="eye">
+ <div class="hero"><h1 data-t="h1"></h1><p id="sub"></p>
+  <div class="search"><svg><use href="#i-find"/></svg><input id="q" type="search" autocomplete="off"></div><div class="found" id="found"></div></div>
+ <div class="maphead"><div class="seg" id="seg"></div><button class="act" id="play"><svg><use/></svg><span></span></button><button class="act" id="lucky"><svg><use href="#i-comet"/></svg><span data-t="lucky"></span></button><span class="keys"><span class="key"><svg><use href="#i-star"/></svg><span data-t="kh"></span></span><span class="key"><i></i><span data-t="other"></span></span></span></div>
+ <div id="story" role="status"></div>
+ <div class="map"><canvas id="sky" role="img"></canvas><div id="tip" hidden></div></div>
+</div></div>
+<section id="programs"><div class="wrap"><h2 data-t="nprog"></h2><p class="lead" data-t="lprog"></p><div class="programs" id="progs"></div></div></section>
+<section id="stats"><div class="wrap"><h2 data-t="nstat"></h2><p class="lead" data-t="lstat"></p><div class="charts" id="overview"></div></div></section>
+<footer><div class="wrap"><img src="{{brand/logo-white.png}}" alt="Horus University – Egypt"><p data-t="private"></p></div></footer>
+</main>
+<dialog id="card" aria-labelledby="pname"></dialog>
+<script>
+const DATA = /*DATA*/[];
+const T = {
+ ar:{skip:'تخطي',again:'إعادة عرض البداية',uni:'جامعة حورس',fac:'كلية الهندسة',doc:'سماء حورس',who:'خريجو كلية الهندسة',h1:'كل خريج نجمة في عين حورس',cap:'نجوم مرتبة الشرف الذهبية حول بؤبؤ العين، ثم باقي الخريجين من الأعلى معدلًا إلى الأقل.',sub:(n,a,b)=>`${n} خريجًا من ${a} إلى ${b}. ابحث عن خريج لتضيء نجمته، أو اضغط على أي نجمة لتعرف صاحبها.`,
+  nprog:'البرامج',nstat:'الإحصائيات',lprog:'اختر برنامجًا لتضيء نجوم خريجيه.',lstat:'اضغط على أي صف لتضيء نجومه.',
+  private:'للاستخدام الداخلي فقط. تحتوي هذه الصفحة على بيانات شخصية للخريجين.',lang:'English',ph:'اكتب اسمًا أو كود طالب',clear:'مسح',other:'باقي الخريجين',play:'رحلة عبر السنوات',stop:'إيقاف الرحلة',lucky:'نجمة عشوائية',still:'إيقاف الحركة',move:'تشغيل الحركة',story:(y,n,a)=>`دفعة ${y}: ${n} · المجموع: ${a}`,
+  nogo:'لا توجد نتيجة. جرّب جزءًا من الاسم أو راجع الكود.',more:n=>`نتائج أخرى: ${n}. اكتب اسمًا أكمل أو الكود.`,lit:n=>`عدد النجوم المضيئة: ${n}`,one:'اضغط على الاسم لعرض البيانات.',next:'التالي',prev:'السابق',close:'إغلاق',
+  axis:'المعدل التراكمي',map:'كل الخريجين كنجوم. للوصول إلى خريج، ابحث بالاسم أو الكود.',partial:(y,t)=>`سنة ${y} تشمل دور ${t} فقط.`,group:{eye:'عين حورس',program:'حسب البرنامج',year:'حسب السنة'},
+  kn:'خريج',ka:'متوسط المعدل',kh:'مع مرتبة الشرف',by:{year:'سنة التخرج',grade:'التقدير',term:'دور التخرج'},
+  profile:'بيانات الخريج',peers:n=>`موقعه بين خريجي البرنامج في السنة نفسها (${n})، حسب المعدل`,printOne:'طباعة البيانات',source:'الملف المصدر',page:'صفحة',
+  code:'الكود',name:'الاسم',faculty:'الكلية',program:'البرنامج',nationality:'الجنسية',gpa:'المعدل التراكمي',grade:'التقدير',year:'سنة التخرج',term:'دور التخرج'},
+ en:{skip:'Skip',again:'Replay the opening',uni:'Horus University',fac:'Faculty of Engineering',doc:'Horus Sky',who:'Faculty of Engineering graduates',h1:'Every graduate is a star in the Eye of Horus',cap:'Gold honours stars surround the pupil, then the other graduates from highest to lowest GPA.',sub:(n,a,b)=>`${n} graduates, ${a} to ${b}. Search to light up a graduate’s star, or select any star to see whose it is.`,
+  nprog:'Programs',nstat:'Statistics',lprog:'Choose a program to light up its graduates’ stars.',lstat:'Select a row to light up its stars.',
+  private:'Internal use only. This page contains graduates’ personal data.',lang:'العربية',ph:'Type an Arabic name or student code',clear:'Clear',other:'Other graduates',play:'Journey through the years',stop:'Stop journey',lucky:'Random star',still:'Pause motion',move:'Play motion',story:(y,n,a)=>`Class of ${y}: ${n} · Total: ${a}`,
+  nogo:'No match. Try part of the name, or check the code.',more:n=>`${n} more. Type a fuller name or the code.`,lit:n=>`Stars lit: ${n}`,one:'Select a name to see the record.',next:'Next',prev:'Previous',close:'Close',
+  axis:'GPA',map:'All graduates as stars. To reach a graduate, search by name or code.',partial:(y,t)=>`${y} includes the ${t} term only.`,group:{eye:'Eye of Horus',program:'By program',year:'By year'},
+  kn:'graduates',ka:'average GPA',kh:'With honours',by:{year:'Graduation year',grade:'Grade',term:'Term'},
+  profile:'Graduate details',peers:n=>`Position by GPA within the same program and year (${n} graduates)`,printOne:'Print details',source:'Source file',page:'page',
+  code:'Code',name:'Name',faculty:'Faculty',program:'Program',nationality:'Nationality',gpa:'GPA',grade:'Grade',year:'Graduation year',term:'Term'}};
+const EN = {'الهندسة':'Engineering','يوليو':'July','سبتمبر':'September','فبراير':'February','مصر':'Egypt','سوريا':'Syria','جيد':'Good','جيد جدا':'Very good','جيد جدا مع مرتبة الشرف':'Very good with honours','ممتاز':'Excellent','ممتاز مع مرتبة الشرف':'Excellent with honours'};
+const CHARTS=['grade','year','term'], FILTERS=['program',...CHARTS], MOST=6; // at most MOST names are listed for a search
+const ORDER={grade:['ممتاز مع مرتبة الشرف','ممتاز','جيد جدا مع مرتبة الشرف','جيد جدا','جيد'],term:['فبراير','يوليو','سبتمبر']};
+const $=id=>document.getElementById(id);
+const M={'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ى':'ي','ة':'ه','چ':'ج','ڤ':'ف','ؤ':'و','ئ':'ي'};
+// One output character per input character, so matches can be highlighted in the original.
+const ch=c=>M[c]||(c>='٠'&&c<='٩'?String(c.charCodeAt(0)-0x660):c.toLowerCase());
+const fold=s=>[...s.replace(/[\u064b-\u065f\u0670\u0640]/g,'')].map(ch).join('');
+const squash=s=>fold(s).replace(/\s+/g,'');
+for(const r of DATA){r.f=fold(r.name);r.s=squash(r.name)}
+const honours=r=>r.grade.includes('الشرف');
+let journey=null,lang='ar',group='eye',shown=[],words=[];const pick={};
+const show=(r,k)=>k==='gpa'?r.gpa.toFixed(2):lang==='ar'?String(r[k]):k==='program'?r.program_en:EN[r[k]]||String(r[k]);
+function node(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function icon(id){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS(s.namespaceURI,'use');u.setAttribute('href','#i-'+id);s.append(u);return s}
+function gradeNode(r){if(!honours(r))return node('span',show(r,'grade'));const e=node('span',null,'hon');e.append(icon('star'),show(r,'grade'));return e}
+// Distinct values of a field in display order, each with one sample row for its label.
+function values(k){const first={},size={};for(const r of DATA){first[r[k]]??=r;size[r[k]]=(size[r[k]]||0)+1}const o=ORDER[k];
+ return Object.keys(first).sort((a,b)=>o?o.indexOf(a)-o.indexOf(b):k==='year'?b-a:size[b]-size[a]).map(v=>[v,show(first[v],k)])}
+function mark(el,text){
+ const f=fold(text),on=[];if(f.length===text.length)for(const w of words)for(let i=f.indexOf(w);i>=0;i=f.indexOf(w,i+1))for(let j=0;j<w.length;j++)on[i+j]=1;
+ for(let i=0;i<text.length;){let j=i;while(j<text.length&&!!on[j]===!!on[i])j++;el.append(on[i]?node('mark',text.slice(i,j)):text.slice(i,j));i=j}
+ return el}
+function match(except){const joined=squash($('q').value);
+ return DATA.filter(r=>FILTERS.every(k=>k===except||!pick[k]||String(r[k])===pick[k])&&(words.every(w=>r.f.includes(w)||r.code.includes(w))||(joined&&r.s.includes(joined))))}
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+let motion=!still.matches;try{const v=localStorage.getItem('motion');if(v)motion=v==='on'}catch{}
+function filtering(){return words.length||FILTERS.some(k=>pick[k])}
+function labels(){
+ const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=t.doc;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+ $('lang').textContent=t.lang;$('again').title=t.again;$('q').placeholder=t.ph;$('q').setAttribute('aria-label',t.ph);$('sky').setAttribute('aria-label',t.map);
+ const y=DATA.map(r=>r.year);$('sub').textContent=t.sub(DATA.length,Math.min(...y),Math.max(...y));
+ buttons();
+ $('seg').replaceChildren(...['eye','program','year'].map(g=>{const b=node('button',t.group[g]);b.setAttribute('aria-pressed',g===group);b.onclick=()=>{group=g;[...$('seg').children].forEach(e=>e.setAttribute('aria-pressed',e===b));place(true)};return b}));
+}
+function buttons(){
+ const t=T[lang],set=(b,i)=>b.querySelector('use').setAttribute('href','#i-'+i),m=$('motion'),p=$('play');
+ m.title=motion?t.still:t.move;m.setAttribute('aria-label',m.title);set(m,motion?'pause':'play');
+ p.lastElementChild.textContent=journey?t.stop:t.play;p.setAttribute('aria-pressed',!!journey);set(p,journey?'pause':'play');document.body.classList.toggle('calm',!motion);
+}
+const pct=(a,b)=>a&&a/b<.005?'\u200e<1%':`${Math.round(a/b*100)}%`;
+const mean=a=>a.length?(a.reduce((s,r)=>s+r.gpa,0)/a.length).toFixed(2):'–';
+function draw(){
+ const t=T[lang];words=fold($('q').value).split(/\s+/).filter(Boolean);shown=match();
+ // Closest first: the exact name, then names that start with the text, then names that contain it as typed.
+ if(words.length){const j=squash($('q').value),near=q=>q.s===j||q.code===j?0:q.s.startsWith(j)?1:q.s.includes(j)?2:3;shown.sort((a,b)=>near(a)-near(b))}
+ const n=shown.length,f=[],p=node('p');
+ if(words.length)for(const r of shown.slice(0,MOST)){const b=node('button',null,'hit'+(honours(r)?' h':''));b.append(mark(node('b'),r.name),mark(node('span'),r.code));b.onclick=()=>profile(r);f.push(b)}
+ if(filtering()){const c=node('button',t.clear);c.onclick=clear;p.append(node('span',!n?t.nogo:!words.length?t.lit(n):n>MOST?t.more(n-MOST):t.one),c);f.push(p)}
+ const had=$('found').children.length;$('found').replaceChildren(...f);$('found').classList.toggle('new',!had);
+ programs(t);charts(t);endJourney();light();
+}
+// Buttons are rebuilt on every draw, so give focus back to the one just used.
+function clear(){$('q').value='';for(const k in pick)delete pick[k];draw();$('q').focus({preventScroll:true})}
+// A search always covers every graduate, so typing replaces a program or chart choice, and the reverse.
+function choose(k,v,box,sel,i){pick[k]=pick[k]===v?'':v;$('q').value='';draw();box().querySelectorAll(sel)[i].focus({preventScroll:true});if(pick[k])$('stage').scrollIntoView()}
+const ICONS={Mechatronics:'mech',Architectural:'arch',Civil:'civil',Electronics:'elec'},m0=p=>DATA.find(r=>r.program===p).program_en.split(' ')[0];
+function programs(t){
+ const base=match('program'),ys=values('year').map(v=>v[0]).reverse(),count=(p,y)=>base.filter(r=>r.program===p&&String(r.year)===y).length,ps=values('program'),max=Math.max(1,...ps.flatMap(p=>ys.map(y=>count(p[0],y))));
+ $('progs').replaceChildren(...ps.map(([p,label],i)=>{const m=base.filter(r=>r.program===p),b=node('button',null,'prog'),y=node('span',null,'years');
+  for(const v of ys){const c=count(p,v),e=node('span',c,'yr'),bar=node('i');bar.style.height=(c?Math.max(2,c/max*64):0)+'px';e.append(bar,v);y.append(e)}
+  const lk=node('span',null,'lock'),sq=node('span');sq.append(icon(ICONS[m0(p)]||'star'));lk.append(sq,node('b',m.length));b.append(lk,node('strong',label),node('em',`${t.ka} ${mean(m)}`),y);b.setAttribute('aria-pressed',pick.program===p);b.onclick=()=>choose('program',p,()=>$('progs'),'.prog',i);return b}));
+}
+function charts(t){
+ $('overview').replaceChildren(...CHARTS.map((k,ci)=>{const base=match(k),vs=values(k),num=v=>base.filter(r=>String(r[k])===v).length,max=Math.max(1,...vs.map(v=>num(v[0]))),c=node('div',null,'chart'+(pick[k]?' dim':''));c.append(node('h3',t.by[k]));
+  vs.forEach(([v,label],i)=>{const m=num(v),b=node('button',null,'row'),tr=node('span',null,'track'),bar=node('i'),x=node('span',m);bar.style.width=m/max*72+'%';if(base.length)x.append(' ',node('small',pct(m,base.length)));tr.append(bar,x);b.append(node('span',label),tr);
+   b.setAttribute('aria-pressed',pick[k]===v);b.onclick=()=>choose(k,v,()=>$('overview').children[ci],'.row',i);c.append(b)});
+  if(k==='year'){const y=Math.max(...DATA.map(r=>r.year)),q=[...new Set(DATA.filter(r=>r.year===y).map(r=>r.term))];if(q.length===1)c.append(node('p',t.partial(y,show({term:q[0]},'term'))))}
+  return c}));
+}
+// ---- The sky: one mark per graduate, placed by GPA and packed so none overlap. ----
+const FONT='Poppins,Tajawal,"Segoe UI",Tahoma,Arial,sans-serif';
+function swarm(rows,x,d){const done=[];let top=0;for(const r of [...rows].sort((a,b)=>a.gpa-b.gpa)){const px=x(r.gpa);let y=0;
+  for(let i=0;;i++){y=(i%2?1:-1)*Math.ceil(i/2)*d/2;if(!done.some(q=>(q.x-px)**2+(q.y-y)**2<d*d*.98))break}
+  done.push({r,x:px,y});top=Math.max(top,Math.abs(y))}return{done,top}}
+function scale(w,pad){return g=>{const p=pad+(g-2)/2*(w-2*pad);return lang==='ar'?w-p:p}}
+function glyph(c,x,y,r,s){c.beginPath();if(honours(r)){const R=s*1.75,q=R*.22;c.moveTo(x,y-R);c.quadraticCurveTo(x+q*.5,y-q*.5,x+R,y);c.quadraticCurveTo(x+q*.5,y+q*.5,x,y+R);c.quadraticCurveTo(x-q*.5,y+q*.5,x-R,y);c.quadraticCurveTo(x-q*.5,y-q*.5,x,y-R);c.fillStyle='#c98f00'}else{c.arc(x,y,s,0,7);c.fillStyle='#4b93d8'}c.fill()}
+function canvas(el,w,h){const k=devicePixelRatio||1;el.width=w*k;el.height=h*k;el.style.height=h+'px';const c=el.getContext('2d');c.setTransform(k,0,0,k,0,0);return c}
+let W=0,H=0,bands=[],size=3,ctx,frame=0,hot=null,tween=null,comet=null,web=null,meteor=null,nextMeteor=0,seen=true,lastPaint=0;
+for(const r of DATA){r.ph=Math.random()*6.28;r.sp=700+Math.random()*900}
+// The Eye of Horus from the university logo, filled evenly with one point per graduate.
+// Points are ordered outward from the pupil: honours first, then by GPA.
+const EYE=new Image();EYE.src=document.querySelector('link[rel=icon]').href;
+let eye=null;const look={x:0,y:0,tx:0,ty:0};
+function buildEye(){
+ const N=EYE.naturalWidth,o=document.createElement('canvas');o.width=o.height=N;const c=o.getContext('2d',{willReadFrequently:true});c.drawImage(EYE,0,0);
+ const im=c.getImageData(0,0,N,N),px=[],m=N*.06;let x0=N,x1=0,y0=N,y1=0;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=(y*N+x)*4,cut=x>m&&x<N-m&&y>m&&y<N-m&&im.data[i+3]<128;if(cut){px.push([x,y]);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}im.data.set([75,147,216,x>m&&x<N-m&&y>m&&y<N-m?255-im.data[i+3]:0],i)}
+ c.putImageData(im,0,0);
+ const n=DATA.length,p=Array.from({length:n},(_,i)=>px[Math.floor((i+.5)*px.length/n)].slice());
+ for(let k=0;k<14;k++){const a=p.map(()=>[0,0,0]);for(const q of px){let b=0,bd=1e9;for(let i=0;i<n;i++){const dx=p[i][0]-q[0],dy=p[i][1]-q[1],d=dx*dx+dy*dy;if(d<bd){bd=d;b=i}}a[b][0]+=q[0];a[b][1]+=q[1];a[b][2]++}p.forEach((q,i)=>{if(a[i][2]){q[0]=a[i][0]/a[i][2];q[1]=a[i][1]/a[i][2]}})}
+ const cx=N*.452,cy=N*.383,far=q=>Math.hypot(q[0]-cx,q[1]-cy),w=x1-x0;p.sort((a,b)=>far(a)-far(b));
+ [...DATA].sort((a,b)=>honours(b)-honours(a)||b.gpa-a.gpa).forEach((r,i)=>{r.ex=(p[i][0]-x0)/w;r.ey=(p[i][1]-y0)/w;r.pu=far(p[i])<N*.1});
+ eye={img:o,x0,y0,w,h:y1-y0,gap:Math.sqrt(px.length/n)/w};
+}
+const X=r=>r.x+(group==='eye'&&r.pu?look.x:0),Y=r=>r.y+(group==='eye'&&r.pu?look.y:0);
+function caption(){const e=$('story');e.classList.toggle('cap',!journey);if(!journey)e.textContent=group==='eye'?T[lang].cap:''}
+function place(move){
+ if(!eye||$('sky').parentElement.clientWidth<100)return;
+ hot=null;$('tip').hidden=true;$('stage').dataset.view=group;caption();
+ if(group==='eye'){
+  W=$('sky').parentElement.clientWidth;const w=Math.min(W-32,680,Math.max(270,innerHeight*.42*eye.w/eye.h));eye.s=w/eye.w;eye.l=(W-w)/2;eye.t=12;H=Math.ceil(eye.h*eye.s+24);size=eye.gap*w*.31;bands=[];
+  for(const r of DATA){r.tx=eye.l+r.ex*w;r.ty=eye.t+r.ey*w}
+  ctx=canvas($('sky'),W,H);if(!journey)link();return animate(move);
+ }
+ W=$('sky').parentElement.clientWidth;const d=Math.max(5.6,Math.min(12,W/98)),x=scale(W,14);size=d*.3;
+ const make=g=>values(g).map(([v,label])=>({label,...swarm(DATA.filter(r=>String(r[g])===v),x,d)}));
+ const need=b=>b.reduce((s,q)=>s+q.top*2+d+50,0)+34,both={program:make('program'),year:make('year')};
+ H=Math.ceil(Math.max(need(both.program),need(both.year)));bands=both[group];
+ const slack=(H-need(bands))/bands.length;let y=6;
+ for(const b of bands){b.y=y;const mid=y+34+slack/2+b.top+d/2;for(const q of b.done){q.r.tx=q.x;q.r.ty=mid+q.y}y+=b.top*2+d+50+slack}
+ ctx=canvas($('sky'),W,H);if(!journey)link();animate(move);
+}
+function light(){const on=new Set(shown),all=!filtering();for(const r of DATA)r.ta=all?1:on.has(r)?1:.13;if(ctx){link();animate(true)}}
+// Join a small set of results into a constellation: the shortest set of lines that reaches every star.
+function link(){
+ web=null;if(!filtering()||shown.length<2||shown.length>45)return;
+ const left=shown.slice(1).map(r=>({r,from:shown[0],d:Math.hypot(r.tx-shown[0].tx,r.ty-shown[0].ty)})),edges=[];
+ while(left.length){let i=0;left.forEach((q,j)=>{if(q.d<left[i].d)i=j});const q=left.splice(i,1)[0];edges.push([q.from,q.r]);for(const p of left){const d=Math.hypot(p.r.tx-q.r.tx,p.r.ty-q.r.ty);if(d<p.d){p.d=d;p.from=q.r}}}
+ web={edges,at:performance.now()+350};
+}
+function animate(move,ms=550,intro=false){
+ for(const r of DATA){r.fx=intro?Math.random()*W:r.x??r.tx;r.fy=intro?-20-Math.random()*H*.5:r.y??r.ty;r.fa=intro?0:r.a??r.ta;r.dl=intro?(r.gpa-2)/2*.5:0}
+ if(!move||!motion||document.hidden){tween=null;step(1,0);paint();return wake()}
+ tween={at:performance.now(),ms,lag:intro?.5:0};wake();
+}
+function step(k,lag){for(const r of DATA){const q=Math.min(1,Math.max(0,(k-r.dl)/(1-lag))),e=1-(1-q)**3;r.x=r.fx+(r.tx-r.fx)*e;r.y=r.fy+(r.ty-r.fy)*e;r.a=r.fa+(r.ta-r.fa)*e}}
+const ambient=()=>motion&&seen&&!document.hidden;
+function wake(){if(ctx&&!frame&&(tween||comet||ambient()))frame=requestAnimationFrame(tick)}
+function tick(now){
+ frame=0;
+ if(tween){const k=Math.min(1,Math.max(0,(now-tween.at)/tween.ms));step(k,tween.lag);if(k===1)tween=null}
+ // Full speed while something moves; about 30 frames a second for the quiet twinkle.
+ if(tween||comet||meteor||now-lastPaint>30){lastPaint=now;paint(now)}
+ if(comet&&now-comet.at>850){const r=comet.r;comet=null;profile(r)}
+ wake();
+}
+function flyTo(r){if(comet)return;if(!motion||document.hidden||!seen)return profile(r);comet={r,at:performance.now(),x:r.x<W/2?W*.95:W*.05,y:-10};wake()}
+function streak(c,x,y,dx,dy,color,a){const g=c.createLinearGradient(x,y,x-dx,y-dy);g.addColorStop(0,color);g.addColorStop(1,'#ffffff00');c.globalAlpha=a;c.strokeStyle=g;c.lineWidth=2.5;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(x-dx,y-dy);c.stroke();c.globalAlpha=1}
+// Journey: light each graduating class in turn, on top of the current search or filters.
+let timer=0;
+function endJourney(){if(!journey)return;journey=null;clearTimeout(timer);caption();buttons()}
+function journeyStep(){
+ const j=journey;if(j.i>=j.years.length){endJourney();light();return}
+ const y=j.years[j.i++],now=performance.now(),n=shown.filter(r=>r.year===y).length;j.total+=n;j.year=y;caption();const on=new Set(shown);
+ for(const r of DATA){r.ta=on.has(r)&&r.year<=y?1:.06;if(on.has(r)&&r.year===y)r.born=now+Math.random()*700}
+ $('story').textContent=T[lang].story(y,n,j.total);animate(true,900);timer=setTimeout(journeyStep,2600);
+}
+$('play').onclick=()=>{if(journey){endJourney();light();return}web=null;journey={i:0,total:0,years:[...new Set(shown.map(r=>r.year))].sort()};if(!journey.years.length){journey=null;return}buttons();journeyStep()};
+$('lucky').onclick=()=>{if(shown.length)flyTo(shown[Math.floor(Math.random()*shown.length)])};
+$('motion').onclick=()=>{motion=!motion;try{localStorage.setItem('motion',motion?'on':'off')}catch{}buttons();if(!motion){meteor=null;look.x=look.y=look.tx=look.ty=0;if(comet){const r=comet.r;comet=null;profile(r)}if(tween){step(1,tween.lag);tween=null}document.querySelectorAll('.wait').forEach(e=>e.classList.remove('wait'))}paint();wake()};
+document.addEventListener('visibilitychange',wake);
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;wake()}).observe($('sky'));
+// Bars grow and totals count up the first time their section is reached.
+const reveal=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const el=e.target;reveal.unobserve(el);if(!el.classList.contains('wait'))continue;el.classList.replace('wait','grow');setTimeout(()=>el.classList.remove('grow'),1500);
+  for(const b of el.querySelectorAll('.lock b')){const n=+b.textContent,at=performance.now(),run=now=>{const k=Math.min(1,Math.max(0,(now-at)/900));b.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run)}}},{threshold:.25});
+for(const id of['progs','overview']){if(motion)$(id).classList.add('wait');reveal.observe($(id))}
+function paint(now=performance.now()){
+ const c=ctx,x=scale(W,14),rtl=lang==='ar';c.clearRect(0,0,W,H);c.direction=rtl?'rtl':'ltr';c.textAlign='start';
+ c.strokeStyle='#ffffff1c';c.lineWidth=1;c.fillStyle='#c5d8ea';c.font='13px '+FONT;c.textAlign='center';
+ if(group==='eye'){look.x+=(look.tx-look.x)*.12;look.y+=(look.ty-look.y)*.12;c.globalAlpha=.13;c.drawImage(eye.img,eye.l-eye.x0*eye.s,eye.t-eye.y0*eye.s,eye.img.width*eye.s,eye.img.height*eye.s);c.globalAlpha=1}
+ else for(const g of[2,2.5,3,3.5,4]){c.beginPath();bands.forEach((b,i)=>{c.moveTo(x(g),b.y+30);c.lineTo(x(g),bands[i+1]?bands[i+1].y-2:H-26)});c.stroke();const edge=g===2?'start':g===4?'end':'center';c.textAlign=edge;if(W>=600||g%1===0)c.fillText(g===2?`${T[lang].axis} 2.0`:g.toFixed(1),edge==='center'?x(g):g===2?(rtl?W:0):(rtl?0:W),H-8)}
+ c.textAlign='start';c.fillStyle='#fff';c.font=`600 ${W<600?14:17}px ${FONT}`;for(const b of bands)c.fillText(b.label,rtl?W:0,b.y+20);
+ if(journey){c.textAlign='center';c.fillStyle='#ffffff17';c.font=`800 ${Math.min(H*.6,W*.36)}px ${FONT}`;c.textBaseline='middle';c.fillText(journey.year,W/2,H/2);c.textBaseline='alphabetic'}
+ if(ambient()&&!journey&&!comet){if(!nextMeteor)nextMeteor=now+4000;if(!meteor&&now>nextMeteor){const d=Math.random()<.5?-1:1;meteor={at:now,d,x:W*(d>0?Math.random()*.5:.5+Math.random()*.5),y:Math.random()*H*.35};nextMeteor=now+7000+Math.random()*6000}}
+ if(meteor){const k=(now-meteor.at)/900;if(k>=1||k<0)meteor=null;else streak(c,meteor.x+meteor.d*k*W*.4,meteor.y+k*W*.16,meteor.d*110,44,'#ffffff',Math.sin(k*Math.PI)*.55)}
+ if(web&&!journey){const n=web.edges.length,p=motion?Math.max(0,(now-web.at)/900)*n:n;c.strokeStyle='#ffffff80';c.lineWidth=1.2;c.beginPath();web.edges.forEach(([a,b],i)=>{const k=Math.min(1,p-i);if(k>0){c.moveTo(X(a),Y(a));c.lineTo(X(a)+(X(b)-X(a))*k,Y(a)+(Y(b)-Y(a))*k)}});c.stroke()}
+ const lit=filtering()&&shown.length<60;
+ for(const r of DATA){let z=size*(lit&&r.ta===1?1.45:1),a=r.a;if(motion&&r.ta===1){const w=Math.sin(now/r.sp+r.ph);a*=.86+.14*w;if(honours(r))z*=1+.13*w}
+  if(motion&&r.born){const k=(now-r.born)/700;if(k>=1)r.born=0;else if(k>0)z*=1+1.6*Math.sin(k*Math.PI)}
+  c.globalAlpha=a;glyph(c,X(r),Y(r),r,z)}c.globalAlpha=1;
+ if(comet){const k=Math.min(1,Math.max(0,(now-comet.at)/600)),e=k*k*(3-2*k),x1=comet.x+(comet.r.x-comet.x)*e,y1=comet.y+(comet.r.y-comet.y)*e,l=Math.hypot(comet.r.x-comet.x,comet.r.y-comet.y)||1;
+  if(k<1)streak(c,x1,y1,(comet.r.x-comet.x)/l*130,(comet.r.y-comet.y)/l*130,'#e8a807',1);else{const q=Math.min(1,(now-comet.at-600)/250);c.globalAlpha=1-q;c.strokeStyle='#e8a807';c.lineWidth=2.5;c.beginPath();c.arc(comet.r.x,comet.r.y,size+q*34,0,7);c.stroke();c.globalAlpha=1}}
+ if(hot){c.beginPath();c.arc(X(hot),Y(hot),size*2.7,0,7);c.strokeStyle='#fff';c.lineWidth=2;c.stroke()}
+}
+function near(e){const b=$('sky').getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,m=16*16;for(const r of DATA){if(r.ta<1)continue;const q=(X(r)-x)**2+(Y(r)-y)**2;if(q<m){m=q;best=r}}return best}
+$('sky').onpointermove=e=>{const r=near(e),tip=$('tip');if(r===hot)return;hot=r;paint();$('sky').style.cursor=r?'pointer':'';tip.hidden=!r;
+ if(r){tip.replaceChildren(node('b',r.name),`${show(r,'gpa')} · ${show(r,'grade')} · ${r.year}`);const w=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-w,r.x-w/2))+'px';tip.style.top=(r.y<80?r.y+16:r.y-tip.offsetHeight-14)+'px'}};
+// The pupil follows the pointer.
+addEventListener('pointermove',e=>{if(!eye||group!=='eye'||!motion)return;const b=$('sky').getBoundingClientRect(),dx=e.clientX-b.left-eye.l-eye.w*eye.s*.44,dy=e.clientY-b.top-H*.35,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/200)*eye.gap*eye.w*eye.s*.75;look.tx=dx/d*k;look.ty=dy/d*k*.5});
+$('sky').onpointerleave=()=>{hot=null;$('tip').hidden=true;paint()};
+$('sky').onclick=e=>{const r=near(e);if(r)profile(r)};
+new ResizeObserver(()=>{if($('sky').parentElement.clientWidth!==W)place(false)}).observe($('sky').parentElement);
+
+function profile(r){
+ const t=T[lang],d=$('card'),ph=node('div',null,'ph'),x=node('div',null,'x'),h=node('h2',r.name);h.id='pname';h.dir='rtl';h.style.textAlign=lang==='ar'?'right':'left';
+ const hits=words.length?shown.slice(0,MOST):[],list=hits.includes(r)?hits:[r],at=list.indexOf(r),btn=(i,l,fn,flip)=>{const b=node('button'),s=icon(i);if(flip)s.classList.add('flip');b.append(s);b.setAttribute('aria-label',l);b.title=l;b.onclick=fn;return b};
+ const pv=btn('prev',t.prev,()=>profile(list[at-1]),1),nx=btn('next',t.next,()=>profile(list[at+1]),1);pv.disabled=at<1;nx.disabled=at>=list.length-1;
+ x.append(node('span',t.profile),...(list.length>1?[pv,nx]:[]),btn('x',t.close,()=>d.close()));
+ const peers=DATA.filter(q=>q.program===r.program&&q.year===r.year),cv=node('canvas');cv.setAttribute('aria-hidden','true');
+ const id=node('div',null,'id'),im=node('img'),tx=node('div');im.src=EYE.src;im.alt='';tx.append(h,node('p',`${t.code} ${r.code}`));id.append(im,tx);ph.append(x,id,cv,node('small',t.peers(peers.length)));
+ const sc=node('div',null,'score'),g=node('div'),a=node('div');g.append(node('span',t.gpa),node('b',show(r,'gpa')));a.append(node('span',t.grade),gradeNode(r));if(!honours(r))a.lastChild.style.cssText='color:inherit;font-size:inherit';sc.append(g,a);
+ const dl=node('dl');for(const [l,v] of [...['program','faculty','year','term','nationality'].map(k=>[t[k],show(r,k)]),[t.source,`${r.source} (${t.page} ${r.page})`]]){const w=node('div');w.append(node('dt',l),node('dd',v));dl.append(w)}
+ const acts=node('div',null,'acts'),p=node('button',null,'btn');p.append(icon('print'),t.printOne);p.onclick=()=>print();acts.append(p);
+ d.replaceChildren(ph,sc,dl,acts);if(!d.open)d.showModal();
+ const w=cv.clientWidth,sx=scale(w,12),s=swarm(peers,sx,6.5),hh=Math.max(48,s.top*2+26),c=canvas(cv,w,hh);
+ for(const q of s.done){c.globalAlpha=q.r===r?1:.4;glyph(c,q.x,hh/2+q.y,q.r,q.r===r?4:2)}c.globalAlpha=1;const me=s.done.find(q=>q.r===r);c.beginPath();c.arc(me.x,hh/2+me.y,9,0,7);c.strokeStyle='#fff';c.lineWidth=2;c.stroke();
+}
+$('card').onclick=e=>{if(e.target===$('card'))$('card').close()};
+$('q').oninput=()=>{for(const k in pick)delete pick[k];draw();
+ // Bring all the results into view, without pushing the search box off the top.
+ const below=$('found').getBoundingClientRect().bottom+10-(visualViewport?.height||innerHeight),room=$('q').getBoundingClientRect().top-10;if(words.length&&below>0&&room>0)scrollBy({top:Math.min(below,room)})};$('q').onkeydown=e=>{if(e.key==='Enter'&&shown.length&&words.length)shown.length===1?flyTo(shown[0]):$('found').querySelector('.hit').focus()};
+$('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';endJourney();labels();draw();place(false)};
+// Print the open graduate, or the programs and statistics.
+addEventListener('beforeprint',()=>{document.body.classList.toggle('one',$('card').open);document.querySelectorAll('.wait').forEach(e=>e.classList.remove('wait'))});
+addEventListener('afterprint',()=>document.body.classList.remove('one'));
+history.scrollRestoration='manual';
+// ---- Splash: the eye opens, becomes the university logo, then the view flies through its pupil into the page. ----
+// Positions are pixels in brand/logo-white.png (1080 x 517): the gold tile, the eye cut out of it, and the pupil.
+const LOGO=document.querySelector('footer img'),TILE=[33,74,281,284],PUPIL=[160,181],EYEMID=[173,215],MID=[540,257],FULL=1047;
+let lens=null;
+function buildLens(){ // the eye alone, enlarged with clean edges, in gold
+ const k=4,[tx,ty,tw,th]=TILE,o=document.createElement('canvas');o.width=tw*k;o.height=th*k;const c=o.getContext('2d',{willReadFrequently:true});c.imageSmoothingQuality='high';c.drawImage(LOGO,tx,ty,tw,th,0,0,o.width,o.height);
+ const im=c.getImageData(0,0,o.width,o.height),d=im.data,m=10*k;
+ for(let i=0,y=0;y<o.height;y++)for(let x=0;x<o.width;x++,i+=4){const a=x<m||y<m||x>=o.width-m||y>=o.height-m?0:Math.max(0,Math.min(255,(127-d[i+3])*4+128));d[i]=232;d[i+1]=168;d[i+2]=7;d[i+3]=a}
+ c.putImageData(im,0,0);lens=o}
+let ending=null;
+function splash(){
+ if(ending)return;if(!lens)buildLens();
+ const box=$('splash'),el=box.firstElementChild,text=el.nextElementSibling,page=document.querySelector('main'),was=document.activeElement;
+ box.hidden=false;box.classList.add('on');page.inert=true;scrollTo({top:0,behavior:'instant'});
+ const k=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight,c=el.getContext('2d');el.width=w*k;el.height=h*k;
+ const span=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),ease=x=>x*x*(3-2*x),out=x=>1-(1-x)**3,mix=(a,b,x)=>a+(b-a)*x;
+ const zLogo=Math.min(560,w*.8)/1014,zEye=Math.min(520,w*.82,h*.7)/212,far=Math.hypot(w,h),zEnd=far*1.2/18;
+ const dust=Array.from({length:90},()=>[Math.random()*w,Math.random()*h,Math.random()*1.3+.4,Math.random()*6.28]);
+ let t0=0,flown=false,raf=0;
+ const turned=()=>{if(innerWidth!==w)end()};
+ const fly=()=>{if(!flown){flown=true;if(motion)animate(true,2400,true)}};
+ const end=()=>{cancelAnimationFrame(raf);fly();box.hidden=true;page.inert=false;ending=null;removeEventListener('keydown',end);removeEventListener('resize',turned);if(was&&was!==document.body)was.focus({preventScroll:true})};
+ ending=end;box.onclick=end;addEventListener('keydown',end);addEventListener('resize',turned);
+ const draw=now=>{
+  t0||=now;const t=now-t0,open=span(t,550,1450),turn=ease(span(t,1650,2250)),slide=ease(span(t,2250,3000)),zoom=span(t,3900,4900);
+  if(t>=4950)return end();if(zoom>0)fly();
+  let z=mix(zEye,zLogo,slide);const mid=[mix(EYEMID[0],MID[0],slide),mix(EYEMID[1],MID[1],slide)];
+  // The pupil's place on screen drifts to the centre as the view flies in.
+  const e=ease(zoom),px=mix(w/2+(PUPIL[0]-mid[0])*z,w/2,e),py=mix(h/2-slide*18+(PUPIL[1]-mid[1])*z,h/2,e);z*=(zEnd/z)**(zoom*zoom);
+  const place=()=>c.setTransform(k*z,0,0,k*z,k*(px-PUPIL[0]*z),k*(py-PUPIL[1]*z)),flat=()=>c.setTransform(k,0,0,k,0,0);
+  flat();c.globalCompositeOperation='source-over';c.globalAlpha=1;c.fillStyle='#001d38';c.fillRect(0,0,w,h);
+  c.fillStyle='#c5d8ea';for(const [x,y,s,f] of dust){c.globalAlpha=span(t,0,900)*(.3+.25*Math.sin(t/500+f));c.beginPath();c.arc(x,y,s,0,7);c.fill()}
+  // Light released as the eye opens.
+  const glow=Math.sin(Math.PI*span(t,550,2300))*.55+.12*open*(1-slide);if(glow>0){const R=Math.max(1,mix(.12,.4,out(open))*Math.min(far*.8,1300)),g=c.createRadialGradient(px,py,0,px,py,R);g.addColorStop(0,'#e8a807');g.addColorStop(.3,'#e8a8073d');g.addColorStop(.6,'#e8a80712');g.addColorStop(1,'#e8a80700');c.globalAlpha=glow;c.fillStyle=g;c.fillRect(0,0,w,h)}
+  c.globalAlpha=1;
+  const lid=span(t,100,650),line=lid*(1-span(t,650,900));
+  if(line>0){const L=106*z*out(lid);c.globalAlpha=1-span(t,650,900);c.fillStyle='#e8a807';c.beginPath();c.ellipse(px+13*z,py,L,Math.max(1.2,1.4*z),0,0,7);c.fill();c.globalAlpha=1}
+  if(open>0&&turn<1){const q=open-1,v=Math.max(.01,1+2.2*q**3+1.2*q*q);place();c.translate(0,PUPIL[1]);c.scale(1,v);c.translate(0,-PUPIL[1]);c.globalAlpha=span(open,0,.2);c.drawImage(lens,...TILE);c.globalAlpha=1}
+  if(turn>0){ // a square grows from the pupil and turns the gold eye into the logo's gold tile
+   place();c.save();if(turn<1){const [x,y,a,b]=TILE;c.beginPath();c.rect(mix(PUPIL[0],x,turn),mix(PUPIL[1],y,turn),a*turn,b*turn);c.clip()}
+   c.save();c.beginPath();c.rect(...TILE);c.clip();c.fillStyle='#001d38';c.fillRect(...TILE);c.drawImage(LOGO,0,0);c.restore();
+   if(slide>0){c.beginPath();c.rect(TILE[0]+TILE[2],0,(FULL+3-TILE[0]-TILE[2])*slide,360);c.rect(TILE[0]-3,360,(FULL+6-TILE[0])*slide,157);c.clip();c.drawImage(LOGO,0,0)}
+   c.restore()}
+  // The eye becomes a window onto the page.
+  if(zoom>0){place();c.fillStyle='#e8a807';c.fillRect(...TILE);c.globalCompositeOperation='destination-out';c.drawImage(lens,...TILE);flat();c.globalCompositeOperation='destination-over';c.globalAlpha=1-span(zoom,0,.25);c.fillStyle='#001d38';c.fillRect(0,0,w,h);c.globalCompositeOperation='destination-out';c.globalAlpha=span(zoom,.86,1);c.fillRect(0,0,w,h);c.globalCompositeOperation='source-over'}
+  text.style.opacity=span(t,2900,3300)*(1-span(t,3800,4000));text.style.top=h/2-18+(441-MID[1])*zLogo+26+'px';
+  raf=requestAnimationFrame(draw)};
+ raf=requestAnimationFrame(draw);
+}
+$('again').onclick=()=>{if(motion)splash();else scrollTo({top:0,behavior:'instant'})};
+Promise.all([EYE.decode(),LOGO.decode(),...[400,700,800].flatMap(w=>[document.fonts.load(w+' 16px Poppins','a'),document.fonts.load(w+' 16px Tajawal','ع')])]).then(()=>{buildEye();labels();draw();place(false);if(motion)splash();else $('splash').hidden=true});
+</script>
+</body>
+</html>
