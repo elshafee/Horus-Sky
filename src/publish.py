@@ -1,20 +1,17 @@
-"""Build the password-protected page from a folder of graduate PDFs.
+"""Build the page from a folder of graduate PDFs.
 
     python3 src/publish.py "folder with the PDFs"
 
-Asks for the staff password, then writes index.html in the repository root.
-Only encrypted data is written. Keep the PDFs outside this folder.
+Writes index.html in the repository root. The page is not locked: anyone who can
+open it can read every graduate's data. Keep the PDFs outside this folder.
 Needs: pip install -r src/requirements.txt
 """
-import base64, getpass, hashlib, json, os, re, sys
+import base64, json, os, re, sys
 from collections import Counter
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from extract import read_all
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), "index.html")
-ROUNDS = 600_000      # PBKDF2 rounds: makes each password guess slow
-SHORTEST = 16         # anyone can download the locked page, so a short password is not safe
 PROGRAMS = {          # word in the PDF: Arabic name, English name
     "المعمارية": ("الهندسة المعمارية", "Architectural Engineering"),
     "المدنية": ("الهندسة المدنية - مدني عام", "Civil Engineering"),
@@ -47,14 +44,6 @@ def embed(name):
         return re.sub(r"\{\{(brand/[\w.-]+)\}\}", brand, f.read())
 
 
-def lock(text, password):
-    salt, iv = os.urandom(16), os.urandom(12)
-    key = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, ROUNDS)
-    data = AESGCM(key).encrypt(iv, text.encode(), None)
-    b64 = lambda b: base64.b64encode(b).decode()
-    return json.dumps({"rounds": ROUNDS, "salt": b64(salt), "iv": b64(iv), "data": b64(data)})
-
-
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -66,20 +55,11 @@ def main():
         raise SystemExit(f"Same code used twice: {twice}")
     rows.sort(key=lambda r: (-r["year"], r["program_en"], -r["gpa"]))
 
-    password = os.environ.get("STAFF_PASSWORD") or getpass.getpass("Staff password: ")
-    if len(password) < SHORTEST:
-        raise SystemExit(f"Use at least {SHORTEST} characters.")
-    if "STAFF_PASSWORD" not in os.environ and getpass.getpass("Again: ") != password:
-        raise SystemExit("The two passwords are different.")
-
     data = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    page = embed("template.html").replace("/*DATA*/[]", data)
-    out = embed("lock.html").replace("/*LOCKED*/null", lock(page, password))
-    if any(r["name"] in out or r["code"] in out for r in rows):
-        raise SystemExit("Stopped: student data would be readable in the page.")
+    out = embed("template.html").replace("/*DATA*/[]", data)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(out)
-    print(f"{len(rows)} graduates locked in {OUT}")
+    print(f"{len(rows)} graduates written to {OUT}")
 
 
 if __name__ == "__main__":
