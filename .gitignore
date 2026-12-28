@@ -1,0 +1,13 @@
+# Student data and passwords never belong in this repository.
+*.pdf
+*.rar
+*.zip
+*.xlsx
+*.csv
+*.db
+search.html
+*PASSWORD*
+*password*
+.env
+__pycache__/
+.DS_Store
